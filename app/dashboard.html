@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomato Ads — is Boost actually incremental?</title>
+<style>
+ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#faf7f5;color:#1d1d1f}
+ header{background:#c0392b;color:#fff;padding:28px 20px}
+ header h1{margin:0 0 6px;font-size:26px} header p{margin:0;opacity:.92;max-width:900px}
+ main{max-width:1000px;margin:0 auto;padding:20px}
+ .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+ .card{background:#fff;border:1px solid #e6ddd8;border-radius:12px;padding:14px}
+ .card b{font-size:22px;display:block}.card span{color:#666;font-size:13px}
+ section{background:#fff;border:1px solid #e6ddd8;border-radius:12px;padding:18px;margin:16px 0}
+ img{max-width:100%;height:auto}
+ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #eee;padding:7px;text-align:left}
+ input{width:72%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+ button{background:#c0392b;color:#fff;border:0;padding:11px 18px;border-radius:8px;font-size:15px;cursor:pointer}
+ pre{background:#1d1d1f;color:#d6ffd6;padding:12px;border-radius:8px;overflow:auto;font-size:12px;white-space:pre-wrap}
+ .verdict{font-size:18px;line-height:1.5}
+</style></head><body>
+<header><h1>Tomato Ads: is restaurant advertising actually incremental?</h1>
+<p>India AI Open Round 2 · Data Analyst (Gen AI), Scale · 6 Apr–4 Oct 2026, 9 cities, ~1.6M rows.
+GMV = delivered items value on deduped orders. Attribution = last click within 24h. Week 1 = 6–12 Apr.</p></header>
+<main>
+<div class="cards">
+ <div class="card"><b>₹44.02 crore</b><span>Total delivered GMV (766,975 orders)</span></div>
+ <div class="card"><b>₹77.74 lakh</b><span>Boost ad spend · 804,876 clicks · 411 restaurants</span></div>
+ <div class="card"><b>3.12x</b><span>Attributed ROAS (sales' "3x", 24h last-click)</span></div>
+ <div class="card"><b>~0.48x</b><span>Incremental ROAS (staggered-rollout DiD)</span></div>
+ <div class="card"><b>2.29% / 3.52%</b><span>CTR on served / viewable impressions</span></div>
+ <div class="card"><b>5.24%</b><span>Clicks leading to an order within 24h</span></div>
+</div>
+
+<section><h2>Verdict</h2>
+<p class="verdict"><b>Boost mostly redistributes orders; it barely grows the market.</b>
+Using the staggered rollout as a natural experiment (Bengaluru, Hyderabad, Pune, Chennai treated
+1 Jun; the other five cities untreated until 27 Jul), city GMV rose only ~1.4% and orders ~1.7%
+versus control cities — about ₹9.2 lakh incremental GMV against ₹19.1 lakh spend in that window,
+an incremental ROAS of ~0.48x. Inside early cities, Boost restaurants' GMV grew ~7% relative to
+non-Boost restaurants and their share of city GMV rose 38.9% → 41.1%: share shift, not market growth.
+AOV did not move (+₹8 after launch, but the same +₹9 gap existed before — self-selection by
+higher-rated restaurants, 4.20 vs 3.86 stars).</p>
+<img src="/chart/chart_roas.png" alt="Attributed vs incremental ROAS">
+<img src="/chart/chart_rollout.png" alt="Early vs late city GMV">
+</section>
+
+<section><h2>Ask the AI analyst</h2>
+<p>Every answer shows the exact SQL that ran. Try: “Which city has the highest CTR?” ·
+“What share of clicks led to an order?” · “What is the incremental ROAS?” ·
+“Why did Kolkata dip in week 21?” · “Which city is best?” (it will ask back).</p>
+<input id="q" placeholder="Ask about GMV, CTR, conversion, spend, ROAS…" onkeydown="if(event.key==='Enter')ask()">
+<button onclick="ask()">Ask</button>
+<p id="a"></p><pre id="s" style="display:none"></pre>
+</section>
+
+<section><h2>Kolkata week 21: an app bug, not demand</h2>
+<p>Kolkata delivered GMV fell 20.9% in week 21 (24–30 Aug: ₹14.99 lakh vs ₹18.95 lakh in week 20),
+yet order attempts and sessions were stable. Android <b>7.4.0</b>, rolled out in Kolkata that week,
+delivered only <b>51.7%</b> of its orders — payment failures jumped 53 → 648 — versus ~95% on every
+other version; the 7.4.1 hotfix restored 93.6%. Heavy rain (241mm that week) coincided, but rain does
+not cause payment failures. All-India GMV still rose +0.67% that week as Pune (+10.5%) and Mumbai
+(+9.8%) offset Kolkata.</p>
+<img src="/chart/chart_kolkata.png" alt="Kolkata weekly GMV">
+</section>
+
+<section><h2>The 15 business questions</h2>
+<table><tr><th>#</th><th>Question</th><th>Answer</th></tr>
+<tr><td>1</td><td>Total GMV, six months</td><td>₹44.02 crore delivered (₹46.60 crore incl. cancelled/failed attempts)</td></tr>
+<tr><td>2</td><td>Restaurants that ran Boost</td><td>411 of 1,080</td></tr>
+<tr><td>3</td><td>Overall CTR</td><td>2.29% served · 3.52% viewable</td></tr>
+<tr><td>4</td><td>Clicks leading to an order</td><td>5.24% within 24h</td></tr>
+<tr><td>5</td><td>Total ad spend</td><td>₹77.74 lakh</td></tr>
+<tr><td>6</td><td>ROAS the way sales measures it</td><td>3.12x (24h last-click attributed GMV ÷ spend)</td></tr>
+<tr><td>7</td><td>Highest-CTR city</td><td>Ahmedabad, 3.33% served (5.11% viewable)</td></tr>
+<tr><td>8</td><td>Best-converting cuisine</td><td>Pizza, 5.96% of clicks → order in 24h</td></tr>
+<tr><td>9</td><td>AOV at Boost vs non-Boost after launch</td><td>₹579 vs ₹570 — but same gap pre-launch; no Boost effect</td></tr>
+<tr><td>10</td><td>Kolkata's lowest week</td><td>Week 21, ₹14.99 lakh, −₹3.96 lakh (−20.9%) vs week 20</td></tr>
+<tr><td>11</td><td>Cancelled / payment-failed share</td><td>3.95% cancelled · 1.59% payment-failed</td></tr>
+<tr><td>12</td><td>Biggest spender</td><td>Che Street Food Kitchen 93 (Chennai), ₹40,784</td></tr>
+<tr><td>13</td><td>Top-10% advertisers' spend share</td><td>19.3% (42 restaurants)</td></tr>
+<tr><td>14</td><td>All-India GMV week 21 vs 20</td><td>+0.67% (₹1.736 cr vs ₹1.725 cr)</td></tr>
+<tr><td>15</td><td>Distinct customers who clicked then ordered</td><td>34,483 within 24h (43,177 ever after)</td></tr>
+</table>
+<p style="color:#666;font-size:13px">Data checks: 1,200 duplicate order rows removed; 369 city-alias rows
+(Bangalore/Bombay/Calcutta/New Delhi) normalised; 36 clicks pre-date their city's launch;
+1,408 campaign-days exceeded daily budget. Full decisions in the repo's METRIC_DECISIONS.md.
+AI tools were used to build this; every number is reproducible from the SQL in the repo (see AI_USE_LOG.md).</p>
+</section>
+</main>
+<script>
+async function ask(){
+  const q=document.getElementById('q').value;
+  const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({question:q})});
+  const d=await r.json();
+  document.getElementById('a').textContent=d.answer;
+  const s=document.getElementById('s');
+  s.style.display=d.sql?'block':'none'; s.textContent=d.sql;
+}
+</script></body></html>
